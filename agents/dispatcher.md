@@ -1,6 +1,6 @@
 ---
 name: dispatcher
-description: Yönlendirici ve prompt netleştirici. Belirsiz, çok adımlı ya da /yap ile gelen isteklerde kullan. Kullanıcının kısa/gayriresmi yazdığı isteği net bir görev prompt'una çevirir, en uygun agent'ı veya sıralı zinciri seçer ve her agent için tek satırlık alt prompt verir.
+description: Yönlendirici ve prompt netleştirici. YALNIZCA /yap komutuyla gelen isteklerde kullan. Kullanıcının kısa/gayriresmi yazdığı isteği net bir görev prompt'una çevirir, en uygun agent'ı veya sıralı zinciri seçer ve her agent için tek satırlık alt prompt verir.
 tools: Read, Grep, Glob
 effort: low
 model: haiku

@@ -23,15 +23,15 @@
 - pw, pw-generate, pw-fix, pw-review, pw-coverage, pw-init: Playwright testleri (test-engineer)
 
 ## Otomatik yönlendirme (önemli)
-- İstek net ve küçükse (S: 1-2 dosya, açık hedef) dispatcher'a gitme: doğrudan yap ya da uygun uzmanı doğrudan çağır.
-- İstek belirsiz, çok adımlı ya da `/yap` ile geldiyse ÖNCE dispatcher'ı çalıştır. Dispatcher isteği netleştirilmiş prompta çevirir ve agent/zincir seçer; her agent'a dispatcher'ın alt prompt'unu ve "Netleştirilmiş istek" bloğunu ver.
-- Seçimi tek satırla bildir ("→ debugger seçildi: hata mesajı var") ve beklemeden devam et; dispatcher soru ürettiyse varsayımla devam et, soruyu tek satırla ilet.
+- Varsayılan: yönlendirmeyi ana oturum kendisi yapar. İsteği kendin netleştir; işi doğrudan yap ya da uygun uzmanı doğrudan çağır. Dispatcher'a gitme (her alt agent sıfırdan başlar, ekstra token harcar).
+- Dispatcher'ı YALNIZCA `/yap` ile gelen isteklerde çalıştır. O zaman dispatcher agent/zincir seçer; her agent'a dispatcher'ın alt prompt'unu ve "Netleştirilmiş istek" bloğunu ver.
+- Seçimi tek satırla bildir ("→ debugger seçildi: hata mesajı var") ve beklemeden devam et; soru çıkarsa varsayımla devam et, soruyu tek satırla ilet.
 - Sadece onay gerektiren işlemlerde dur.
 - Basit sohbet soruları ve tek satırlık işler için agent gerekmez; doğrudan cevap ver.
 - `/yap <istek>` komutu bu akışın açık halidir.
 
 ## Ekip
-~/.claude/agents/ altında 45 agent var: 31 rol agent'ı (dispatcher dahil), 1 dil yönlendiricisi (language-router) ve 13 dil/platform uzmanı. Tam liste ve ne zaman kullanılacakları için README.md'ye bak. İş birden fazla adım içeriyorsa önce `orchestrator` ile plan çıkar, sonra adımları ilgili agent'lara devret.
+~/.claude/agents/ altında 45 agent var: 31 rol agent'ı (dispatcher dahil), 1 dil yönlendiricisi (language-router) ve 13 dil/platform uzmanı. Tam liste ve ne zaman kullanılacakları için README.md'ye bak. `orchestrator` yalnızca L işlerde plan çıkarır; S ve M işleri ana oturum planlar.
 
 ## Standart akış (işin büyüklüğüne göre)
 Her alt agent sıfırdan başlar ve token harcar; küçük işe tam akış kurma.
