@@ -55,3 +55,56 @@ Weekly: 7% → 8%.
 - The main session carries ~140k tokens before any work (MCP tools 38k, system tools 20k, MCP server
   instructions 9k, skills 10k, system prompt 11k). Every turn re-reads this, so trimming unused MCP
   connectors is likely the next biggest saving.
+
+## 2026-12-21 — after step 3 (lazy team, live)
+
+Setup: step 3 (commit 37969d3) installed in `~/.claude`; hook default mode `otomatik`; only the 5 core
+agents in `~/.claude/agents`; the scratch project loads the backend department (15 agents) in
+`.claude/agents`; 15 claude.ai connectors off (`rea` and a few app servers remain). Fresh side session
+on Opus, Pro plan. Same scratch folder and same method as step 2 (`get_usage` before and after each
+task, `subagent_tokens` from the task notification). The first user message carried the
+`EKİP MODU: otomatik` line.
+
+### Idle context
+
+| Category | Step 2 | Step 3 (start) | Step 3 (after `rea` connected) |
+|---|---|---|---|
+| MCP tools | 38,376 | 12,575 | 13,372 |
+| MCP server instructions | 8,853 | 3,071 | 3,873 |
+| System tools | 19,931 | 19,931 | 19,931 |
+| System prompt | 10,831 | 10,846 | 10,846 |
+| Skills | 9,881 | 9,940 | 9,940 |
+| Messages | – | 11,108 | 16,958 |
+| **Total** | **140,522** | **71,036** | **78,485** |
+
+The step 3 "Messages" figure includes the task brief and the deferred-tool list that `rea` adds when it
+finishes connecting (~5.8k).
+
+### Token use per task
+
+| Task | Flow | Subagent tokens | Main context added | Step 2 for comparison |
+|---|---|---|---|---|
+| S: `subtract` + 3 tests | main session alone | 0 | +1,237 | `add`: 0 agent, +1,244 main |
+| M: `power` + 3 tests (test first, ValueError on negative exponent) | main session alone | 0 | +1,287 | `divide`: 54,355 agent + 6,801 main |
+| Multi-file: `stats.py` + `test_stats.py` + `README.md` | main session → `code-reviewer` (evidence gate: 3 files) | 15,725 (3 tool uses, 16.2 s) | +5,483 | `/yap`: 50,718 agent + 7,326 main |
+
+Main-context deltas include the `get_usage` readouts themselves (~0.6k each); the multi-file delta
+also includes reading the tail of this file. Tests after each task: 13, 16, 23 passing
+(`python -m unittest -v`).
+
+Plan meter (5-hour window): 87% at session start and 87% after all three tasks (the window was
+already high from earlier sessions). Weekly: 10% → 10%.
+
+### Findings
+
+- Idle context halved: 140,522 → 71,036 (−49%). Nearly all of it is MCP: tools −25.8k and server
+  instructions −5.8k. System tools, system prompt and skills are unchanged (~40.7k fixed floor).
+- The M task no longer spawns agents: 0 agent tokens vs 54,355 in step 2, and the main context grows
+  +1,287 instead of +6,801. S stays the same (~1.2k).
+- The evidence gate fired exactly once, on the 3-file task, with one `code-reviewer` that cost 15,725
+  tokens: less than a third of step 2's M or `/yap` flows.
+- Rules were followed: the announce line (`Mod: orta · MCP: yok · Bütçe: M ≤80k`) came first, no agent
+  ran for S or M, and the reviewer prompt asked for ≤10 lines (it returned ~11, with no file dump).
+- The reviewer found no bugs, only missing tests (generators, tuples, floats). The remaining `rea`
+  server still adds ~1.6k to categories and ~5.8k of deferred-tool names to messages once connected;
+  turning it off where it is not used is the next small saving.
