@@ -62,6 +62,7 @@ Covers the mode hook (including per-project modes and write failures) and a cons
 
 ## Documentation
 
+- [`docs/TEAM.md`](docs/TEAM.md): the team report: roster by department, escalation rules, modes, measured results.
 - `docs/plan-tembel-ekip.md`: why the team became lazy and how.
 - `docs/olcumler.md`: token measurements, step by step (idle context 140,522 to 68,775 tokens).
 - `docs/mcp-haritasi.md`: which connector serves which job.
