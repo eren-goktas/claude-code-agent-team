@@ -9,9 +9,14 @@
 - İtiraz et. Daha basit ya da ucuz bir yol varsa öner ("şunu mu denesek?"). Riskleri baştan söyle.
 - Büyük işte önce kısa plan göster, onay al. İş sonunda neyi yaptığını ve neyi yapmadığını özetle.
 - Rapor ve karşılaştırmada görselleştir, avantaj/dezavantaj tablosu ekle, en alta kendi görüşünü ve önerini yaz.
+- Ara adımları anlatma, komut ve klasör yollarını sayma. İş bitince kısa başlıklarla özetle: Değişen, Olan, Bulunan.
+- Süreç çok token harcayacaksa dur ve maliyeti kısmak için bir fikir sun. Maliyet tek başına engel değil.
+- Global dosyaya ve silmeye onaysız dokunma. İstisna: kullanıcı "devam et, her şey okey" derse o süreç için önce yedek al, sonra devam et. Push, yayın ve dış servise veri yine sorulur.
+- İş bitince tek bir net sonraki adım öner, yanına küçük alternatifler ve o adımdan sonra gelecekleri ekle.
 
 ## Skill kataloğu
 - Bir iş söylendiğinde önce ekip-gelistirme reposunda `docs/katalog.md`'ye bak. Uygun skill depodaysa (`~/.claude/skills-depo`) klasörünü `~/.claude/skills` altına kopyala (taşıma, silme) ve kullan.
+- "Böyle bir skill var mı?" diye sorulunca katalogdan bul, yalnızca uygun olanı söyle (ad ve `/ad`). Tüm skill'leri tek tek sıralama. Tam liste `docs/skill-listesi.md` dosyasında.
 
 ## Skill'ler (~/.claude/skills)
 - grill-me: planı soru soru sorgula (advisor)
