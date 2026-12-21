@@ -1,0 +1,9 @@
+*.bak
+history.jsonl
+sessions/
+projects/
+state/
+settings.json
+settings.local.json
+.env
+*.log
