@@ -65,5 +65,7 @@
     "dispatcher",
     "language-router"
   ],
-  "sosyal-medya": []
+  "sosyal-medya": [
+    "social-media"
+  ]
 }

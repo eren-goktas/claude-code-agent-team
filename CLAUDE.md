@@ -12,6 +12,7 @@
 - Build: yok
 - Test: `node --test hooks/`
 - Kur: `powershell -File scripts/kur.ps1` (önce tarihli yedek alır; `settings.json`'a dokunmaz)
+- PowerShell betikleri bu makinede `-ExecutionPolicy Bypass` ister: `powershell -NoProfile -ExecutionPolicy Bypass -File scripts/kur.ps1 -SadeceCekirdek` (aynısı `scripts/departman.ps1` için)
 
 ## Mimari
 - `agents/` agent tanımları (her birinde `model:` katmanı)
