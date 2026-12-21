@@ -27,11 +27,13 @@ test('parses team commands', () => {
   assert.strictEqual(modeFromPrompt('/ekip-baslat kucuk'), 'kucuk');
   assert.strictEqual(modeFromPrompt('/ekip-baslat küçük'), 'kucuk');
   assert.strictEqual(modeFromPrompt('  /ekip-baslat BUYUK'), 'buyuk');
-  assert.strictEqual(modeFromPrompt('/ekip-git'), 'kapali');
+  assert.strictEqual(modeFromPrompt('/ekip-bitir'), 'kapali');
+  assert.strictEqual(modeFromPrompt('/ekip-baslat orta login ekranına doğrulama ekle'), 'orta');
+  assert.strictEqual(modeFromPrompt('/prompt şunu yap'), null);
   assert.strictEqual(modeFromPrompt('/ekip-baslat dev'), null);
   assert.strictEqual(modeFromPrompt('/ekip'), null);
   assert.strictEqual(modeFromPrompt('/ekip-baslatma'), null);
-  assert.strictEqual(modeFromPrompt('bir şey yap /ekip-git'), null);
+  assert.strictEqual(modeFromPrompt('bir şey yap /ekip-bitir'), null);
   assert.strictEqual(modeFromPrompt(undefined), null);
 });
 
@@ -54,7 +56,7 @@ test('command saves mode and later prompts keep it', () => {
 test('guard blocks subagents only when kapali', () => {
   const file = tmpState();
   assert.strictEqual(run('guard', file).status, 0);
-  run('prompt', file, { prompt: '/ekip-git' });
+  run('prompt', file, { prompt: '/ekip-bitir' });
   const r = run('guard', file, { tool_name: 'Agent' });
   assert.strictEqual(r.status, 2);
   assert.match(r.stderr, /Ekip kapalı/);

@@ -2,7 +2,7 @@
 // Team mode hook for the agent team.
 //
 // Usage:
-//   node ekip-modu.js prompt   UserPromptSubmit: reads /ekip-baslat [mode] and /ekip-git
+//   node ekip-modu.js prompt   UserPromptSubmit: reads /ekip-baslat [mode] and /ekip-bitir
 //                              from the prompt, saves the mode, and adds one context line.
 //   node ekip-modu.js guard    PreToolUse (Agent|Task): blocks subagents when the mode is "kapali".
 //   node ekip-modu.js get      Prints the current mode.
@@ -43,7 +43,7 @@ function writeMode(mode) {
 // Returns the mode a prompt switches to, or null if the prompt is not a team command.
 function modeFromPrompt(prompt) {
   const text = String(prompt || '').trim().toLowerCase();
-  if (/^\/ekip-git\b/.test(text)) return 'kapali';
+  if (/^\/ekip-bitir\b/.test(text)) return 'kapali';
   const m = text.match(/^\/ekip-baslat\b\s*(\S*)/);
   if (!m) return null;
   const arg = m[1]
@@ -80,7 +80,7 @@ function runPrompt() {
 function runGuard() {
   readStdin();
   if (readMode() !== 'kapali') return;
-  process.stderr.write('Ekip kapalı (/ekip-git). Alt agent başlatma; işi ana oturumda yap. Açmak için: /ekip-baslat [kucuk|orta|buyuk]\n');
+  process.stderr.write('Ekip kapalı (/ekip-bitir). Alt agent başlatma; işi ana oturumda yap. Açmak için: /ekip-baslat [kucuk|orta|buyuk]\n');
   process.exit(2);
 }
 

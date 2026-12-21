@@ -35,11 +35,11 @@
 
 ## Ekip modu
 Her mesajda bir `EKİP MODU: <mod>` satırı gelir (hook). Mod, kullanılabilecek en büyük akıştır. İş küçükse daha küçük akışı seç.
-- `kapali` (`/ekip-git`): alt agent yok. Ana oturum her şeyi kendisi yapar. Hook Agent çağrılarını engeller.
+- `kapali` (`/ekip-bitir`): alt agent yok. Ana oturum her şeyi kendisi yapar. Hook Agent çağrılarını engeller.
 - `kucuk`: en çok 1 uzman agent. Dispatcher, orchestrator ve inceleme zinciri yok. Testi ana oturum çalıştırır.
 - `orta` (varsayılan): S ve M akışı. L iş gelirse M akışıyla yap ve tek satırla `/ekip-baslat buyuk` öner.
 - `buyuk`: S, M ve L akışlarının hepsi.
-Komutlar: `/ekip-baslat [kucuk|orta|buyuk]`, `/ekip-git`, `/ekip` (modu gösterir). Projeyi ekibe tanıtmak için: `/proje-tanit`.
+Komutlar: `/ekip-baslat [kucuk|orta|buyuk] [istek]`, `/ekip-bitir`, `/ekip` (modu gösterir), `/prompt <ham istek>` (haiku ile isteği netleştirir ve S/M/L'ye göre mod önerir; işi yapmaz). Projeyi ekibe tanıtmak için: `/proje-tanit`.
 
 ## Standart akış (işin büyüklüğüne göre, mod izin verdiği kadar)
 Her alt agent sıfırdan başlar ve token harcar; küçük işe tam akış kurma.
