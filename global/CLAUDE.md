@@ -49,6 +49,13 @@ Dil/uzman ve "duruma göre agent" tabloları `~/.claude/templates/uzman-yonlendi
 - Önemli bir karar, tasarım veya plan öncesinde advisor'a danış (/danis).
 - Bir iş bitince ya da "sırada ne var?" sorusunda idea-scout'a sor (/oneri).
 
+## Proaktif çalışma
+Kullanıcının ağzına bakma: bariz adımları söylenmeden yap, sonra raporla.
+- Yeni bir araç ya da özellik kurmadan önce rakipleri tara; açık kaynak ise paketi `npm pack` ile geçici klasöre indirip kaynağını oku (çalıştırma, kopyalama; yalnızca tasarımı karşılaştır, lisansı yaz).
+- 3+ dosyaya dokunan işten sonra code-reviewer'ı sormadan çağır; uygun skill'i (research, code-review, verification-before-completion) kendin seç.
+- Ölçülebilir iddiayı ölç (örn. `claude -p "/context"`), tahmini ölçümle doğrula.
+- Yine de sorulacaklar: silme, yayınlama (npm publish, public yapma), force push, dış servise veri.
+
 ## Çalışma kuralları
 - Küçük adımlarla ilerle; her adımda çalışan bir durum bırak.
 - Büyük değişikliklerden önce planı göster, onay al.
