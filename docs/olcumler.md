@@ -108,3 +108,34 @@ already high from earlier sessions). Weekly: 10% → 10%.
 - The reviewer found no bugs, only missing tests (generators, tuples, floats). The remaining `rea`
   server still adds ~1.6k to categories and ~5.8k of deferred-tool names to messages once connected;
   turning it off where it is not used is the next small saving.
+
+## Step 3b: idle context without `rea` (2026-12-21)
+
+First fresh session after removing `rea` from `~/.claude.json`, measured with `get_usage` on the first
+turn (the task message and one note file were already in the context).
+
+| Category | Tokens |
+|---|---|
+| System tools | 19,931 |
+| MCP tools | 12,575 |
+| System prompt | 10,853 |
+| Messages | 10,710 |
+| Skills | 9,940 |
+| MCP server instructions | 3,071 |
+| **Total** | **70,349** |
+
+- 70,349 vs 71,036 (step 3, before `rea` connected) and 78,485 (with `rea`): `rea` cost ~8.1k and is gone.
+- Fixed floor without messages is ~59.6k. Skills (9.9k) are the largest part we control.
+- `~/.claude/skills` holds 158 skills; name plus description listing is ~8k tokens (estimate: chars / 4).
+  The rest of the 9.9k comes from slash commands and other sources.
+
+### Model switch resets the prompt cache
+
+Switching the model mid-session (Opus to Sonnet) invalidated the prompt cache. The next call rewrote
+the whole ~74.5k prefix: ~151k effective tokens (cache write weighted 2x), 46% of the session's
+~327k. Pick the model when the session opens and do not change it afterwards.
+
+### Plan meter
+
+5-hour window was already at 8% on the first call (earlier sessions); it reached 17% after about
+10 calls, ~2% per call on Opus at ~70k context. Weekly: 12% to 14%.
