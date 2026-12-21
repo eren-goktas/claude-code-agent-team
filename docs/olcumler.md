@@ -164,3 +164,23 @@ Idle context in a fresh session after the move: 69,799 tokens (before: 70,349).
   fit, so fewer skills means longer descriptions, not fewer tokens. Test: cut the global set much
   further (e.g. ~30 skills) and re-measure; if Skills stays ~9.9k the category is dominated by
   something else (slash commands, plugin skills).
+
+### Step 4b: global skills cut to 30
+
+Moved 64 more skills to `~/.claude/skills-depo` (skill department `ek-skiller`); 30 stay global
+(`grill-me`, `handoff`, `zero-hallucination-coder`, `code-to-prd`, `pw*`, `caveman`, `tdd`, debugging,
+planning, review and git-worktree skills, `skill-creator`, `find-skills`, `frontend-design`, `research`,
+`prompt-master`, `git-guardrails-claude-code`).
+
+| Category | 158 skills | 95 skills | 30 skills |
+|---|---|---|---|
+| Skills | 9,940 | 9,953 | 8,952 |
+| Total idle | 70,349 | 69,799 | 68,575 |
+
+- 158 → 30 global skills saved only ~1k tokens (−10%). The Skills category is not proportional to the
+  number of `~/.claude/skills` entries: the hypothesis of a fixed budget is partly right, but the main
+  point is that most of the ~9k comes from elsewhere (slash commands such as `/danis`, `/ekip`, built-in
+  and plugin skills, `claude-api`, `schedule`, `loop`, ...).
+- Total saving this session from skills work: −1.8k of 70.3k. Not worth more skill trimming; the next
+  candidates are the app's own tools and MCP tools (32.6k together), mostly outside our control, and
+  `~/.claude/commands` (slash commands listed with descriptions).
