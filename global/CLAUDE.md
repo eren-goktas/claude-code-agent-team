@@ -35,44 +35,19 @@ Her mesajda bir `EKİP MODU: <mod>` satırı gelir (hook). Varsayılan `otomatik
 - `kucuk`: en çok 1 uzman agent. `orta`: uzman → code-reviewer. `buyuk`: tam akış (orchestrator → advisor → test-engineer → uzman → code-reviewer + security-auditor → docs-writer).
 Komutlar: `/ekip-baslat [otomatik|kucuk|orta|buyuk] [istek]`, `/ekip-bitir`, `/ekip`. Projeyi tanıtmak için: `/proje-tanit`.
 
-## Dil yönlendirme (hızlı tablo)
-| İşaret | Uzman |
-|---|---|
-| .csproj/.sln | csharp-dev |
-| package.json/tsconfig | typescript-dev |
-| pyproject/requirements/.py | python-dev |
-| pom.xml/build.gradle | java-dev |
-| CMakeLists/Makefile + C/C++ | cpp-dev |
-| go.mod | go-dev |
-| Cargo.toml | rust-dev |
-| .sql/migrations | sql-dev |
-| .v/.sv/.vhd | hdl-dev |
-| .swift/.xcodeproj | swift-dev |
-| Android/Compose | android-dev |
-| pubspec.yaml/.dart | flutter-dev |
-| composer.json/.php | php-dev |
-| .ps1/.sh/.bat | shell-dev |
-Uzmanı olmayan dilde genel backend-dev/frontend-dev kullan ve yeni uzman eklemeyi öner.
+## Uzman yönlendirme
+Dil/uzman ve "duruma göre agent" tabloları `~/.claude/templates/uzman-yonlendirme.md` içinde. Uzman agent gerekince oku; her oturumda yükleme. Projede yüklü olmayan uzman için hangi departmanın yükleneceğini söyle.
+
+## Oturum disiplini (token ve limit)
+- Modeli oturum açarken seç, ortasında değiştirme (önbellek sıfırlanır, tek seferde ~150k etkin token). Rutin iş Sonnet, zor tasarım/hata Opus.
+- Her iş için yeni oturum; uzun oturumda ~%50'de `/compact`; biterken `handoff`.
+- Ölçüm için yeni oturum açma; `/context` ya da tek `get_usage` yeter.
+- Boşta yük tabanı ~68k (uygulama araçları ~46k). Altına inmek için uğraşma; davranışı yönet.
+- Pazarlama/video/ek skill'leri: `scripts/departman.ps1 -Departman pazarlama|video|ek-skiller`.
 
 ## Danışma ve öneri
 - Önemli bir karar, tasarım veya plan öncesinde advisor'a danış (/danis).
 - Bir iş bitince ya da "sırada ne var?" sorusunda idea-scout'a sor (/oneri).
-
-## Duruma göre agent seçimi
-- Bir şey çalışmıyor → debugger
-- Optimizasyon/çizelgeleme/algoritma → algorithm-optimizer
-- Yavaşlık/bellek → performance-engineer
-- Yabancı kod tabanı → codebase-onboarder
-- Ekran/akış tasarımı → ux-designer
-- Kod karmaşıklaştı → refactorer
-- API sözleşmesi → api-designer
-- Veri analizi/grafik → data-analyst
-- Biçimli Excel (.xlsx) raporu/teslimatı → excel-reporter (analiz gerekiyorsa önce data-analyst)
-- AI/ML özelliği → ml-engineer
-- Git sorunu → git-expert
-- Planlama/görev takibi → project-manager
-- Mülakat/CV/kariyer → career-coach
-- Yeni agent lazım → agent-builder
 
 ## Çalışma kuralları
 - Küçük adımlarla ilerle; her adımda çalışan bir durum bırak.
