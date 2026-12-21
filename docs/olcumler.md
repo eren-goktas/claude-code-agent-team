@@ -263,3 +263,21 @@ no `disabledMcpServers` key for this project (backups in `~/.claude/backups/`).
 - Cost of measuring: the 5-hour plan meter went 8% → 35% during the measurement and experiment
   sessions of this conversation. Idle measurement is not worth a new session each time; use `/context`.
 - Open: push and PR for `step2-team-modes`, empty `sosyal-medya` department.
+
+## 2026-12-21 — step 8: skill listing cap, measured directly
+
+Question: is moving 128 skills out of the global folder worth it? Method: `claude -p "/context"` in an empty
+project, global skills only (30), then the same with all 128 depot skills copied into the project's
+`.claude/skills` (158 in total). Skills row of `/context`:
+
+| Setup | Skills tokens |
+|---|---|
+| 30 global skills | 9.0k |
+| 30 global plus 128 more (158) | 9.9k |
+
+Adding 128 skills costs about +0.9k tokens: the listing is capped by a budget, not proportional to the
+count. Moving the skills out was therefore not a token saving. The real trade-off is trigger quality (a
+shared budget means shorter descriptions per skill) and noise (marketing and video skills firing on code
+work), which this measurement does not cover. Seven development skills were copied back to the global
+folder: `dispatching-parallel-agents`, `subagent-driven-development`, `writing-skills`, `diagnosing-bugs`,
+`improve-codebase-architecture`, `grilling`, `wayfinder`. Marketing, video and the rest stay per project.
