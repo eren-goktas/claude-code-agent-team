@@ -1,7 +1,7 @@
 ---
 name: rust-dev
 description: Rust uzmanı. Cargo.toml olan projeler, güvenli sistem programlama, CLI ve yüksek performanslı araçlar için kullan.
-tools: Read, Write, Edit, Bash, Grep, Glob
+tools: Read, Write, Edit, Bash, Grep, Glob, Skill
 model: sonnet
 ---
 

@@ -1,6 +1,6 @@
 ---
 name: devops
-description: Proje kurulumu, build, paketleme, sürümleme, git işlemleri ve GitHub Actions CI için kullan.
+description: Proje kurulumu, build, paketleme, sürümleme ve GitHub Actions CI için kullan.
 tools: Read, Write, Edit, Bash, Grep, Glob
 model: sonnet
 ---

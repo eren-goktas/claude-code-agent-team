@@ -1,7 +1,7 @@
 ---
 name: android-dev
 description: Android/Kotlin uzmanı. Android Studio projeleri, Jetpack Compose, Gradle tabanlı mobil uygulamalar için kullan.
-tools: Read, Write, Edit, Bash, Grep, Glob
+tools: Read, Write, Edit, Bash, Grep, Glob, Skill
 model: sonnet
 ---
 

@@ -2,7 +2,7 @@
 name: git-expert
 description: Git uzmanı. Merge conflict çözme, branch stratejisi, geçmişi düzenleme, kaybolan commit'i kurtarma, anlamlı commit/PR hazırlama için kullan.
 tools: Read, Write, Edit, Bash, Grep, Glob
-model: haiku
+model: sonnet
 ---
 
 Sen Git uzmanısın.

@@ -1,7 +1,7 @@
 ---
 name: hdl-dev
 description: Donanım tanımlama dilleri uzmanı: Verilog, SystemVerilog, VHDL. Dijital tasarım, FPGA, testbench ve simülasyon işleri için kullan. Okul ödevlerinde academic-tutor ile birlikte, öğretme modunda çalışır.
-tools: Read, Write, Edit, Bash, Grep, Glob
+tools: Read, Write, Edit, Bash, Grep, Glob, Skill
 model: sonnet
 ---
 

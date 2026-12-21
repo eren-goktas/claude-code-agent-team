@@ -2,6 +2,8 @@
 description: Tek giriş noktası. İsteği dispatcher'a verir, doğru agent'ı seçtirir ve beklemeden devam eder
 argument-hint: <ne istiyorsun, serbest metin>
 ---
+Önce kontrol et: `EKİP MODU: kapali` ise dur ve söyle (alt agent engelli). `dispatcher` projede yüklü değilse çalıştırma; `scripts/departman.ps1 -Proje <proje> -Departman meta` ile yüklenmesini öner.
+
 İstek: $ARGUMENTS
 
 1. dispatcher agent'ı ile doğru agent veya agent zincirini seçtir.

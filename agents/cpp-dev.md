@@ -1,7 +1,7 @@
 ---
 name: cpp-dev
 description: C ve C++ uzmanı. CMakeLists.txt/Makefile olan projeler, sistem programlama, gömülü sistemler, mikrodenetleyiciler ve performans kritik kod için kullan.
-tools: Read, Write, Edit, Bash, Grep, Glob
+tools: Read, Write, Edit, Bash, Grep, Glob, Skill
 model: sonnet
 ---
 

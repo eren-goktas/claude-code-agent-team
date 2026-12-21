@@ -69,12 +69,19 @@ function contextLine(mode) {
 function runPrompt() {
   const input = readStdin();
   const next = modeFromPrompt(input.prompt);
-  if (next) writeMode(next);
+  let warn = '';
+  if (next) {
+    try {
+      writeMode(next);
+    } catch {
+      warn = ' (UYARI: mod dosyası yazılamadı; sonraki mesajda eski mod geçerli olabilir)';
+    }
+  }
   const mode = next || readMode();
   process.stdout.write(JSON.stringify({
     hookSpecificOutput: {
       hookEventName: 'UserPromptSubmit',
-      additionalContext: contextLine(mode),
+      additionalContext: contextLine(mode) + warn,
     },
   }));
 }

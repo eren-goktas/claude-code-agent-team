@@ -83,3 +83,14 @@ test('bad stdin never fails the prompt hook', () => {
   assert.strictEqual(r.status, 0);
   assert.match(r.stdout, /EKİP MODU: otomatik/);
 });
+
+test('prompt hook still prints the mode line when the state file cannot be written', () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'ekip-modu-'));
+  const blocker = path.join(dir, 'blocker');
+  fs.writeFileSync(blocker, 'x');
+  const r = run('prompt', path.join(blocker, 'state', 'ekip-modu'), { prompt: '/ekip-bitir' });
+  assert.strictEqual(r.status, 0);
+  const ctx = JSON.parse(r.stdout).hookSpecificOutput.additionalContext;
+  assert.match(ctx, /EKİP MODU: kapali/);
+  assert.match(ctx, /UYARI/);
+});

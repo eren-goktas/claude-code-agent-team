@@ -23,7 +23,7 @@
 - `docs/` kararlar ve ölçümler (`docs/olcumler.md`)
 
 ## İş kuralları
-- Varsayılan ekip modu `orta`. `kapali` modda guard hook `Agent|Task` çağrılarını engeller.
+- Varsayılan ekip modu `otomatik`. `kapali` modda guard hook `Agent|Task` çağrılarını engeller.
 - Dispatcher yalnızca `/yap` ile; orchestrator yalnızca L işlerde.
 
 ## Projeye özel kurallar

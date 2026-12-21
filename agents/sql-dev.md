@@ -1,7 +1,7 @@
 ---
 name: sql-dev
 description: SQL ve veritabanı sorgu uzmanı. Sorgu yazma/optimizasyon, şema, migration, PostgreSQL/SQLite/SQL Server/MySQL işleri için kullan. db-architect ile birlikte çalışır.
-tools: Read, Write, Edit, Bash, Grep, Glob
+tools: Read, Write, Edit, Bash, Grep, Glob, Skill
 model: sonnet
 ---
 

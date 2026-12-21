@@ -7,3 +7,9 @@ settings.json
 settings.local.json
 .env
 *.log
+.env.*
+*.pem
+*.key
+*.pfx
+credentials*.json
+backups/
