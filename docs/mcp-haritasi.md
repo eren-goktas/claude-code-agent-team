@@ -17,7 +17,14 @@ turns it on with `set_session_connector_enabled`, uses it on the next turn and t
 | Files and shared docs | Google Drive, Google Docs, Google Sheets, Google Slides |
 | Living docs written with Claude | Claude Docs |
 
-Not toggled this way: `claude-artifacts`, `scheduled-tasks` and plugin servers.
+Not toggled this way: `claude-artifacts`, `scheduled-tasks` and plugin servers (app-provided; the main
+session cannot switch them). If a job needs one and it is off, the announce line names it and the main
+session asks the user to turn it on with `/mcp` in this project; it does not retry until the user says it is on.
+
+Docs check (code.claude.com, 2026-12-21): `/mcp` has a per-project off switch stored in `~/.claude.json`
+(`disabledMcpServers`; default-off built-ins use `enabledMcpServers`). Not documented: turning off the
+app-built-in servers, a settings.json key for it, or the model toggling them. A documented hard block is a
+`permissions.deny` rule with the tool name in `~/.claude/settings.json` (blocks tools, not the connection).
 
 ## rea (reverse engineering)
 
