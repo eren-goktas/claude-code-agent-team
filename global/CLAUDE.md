@@ -33,11 +33,19 @@
 ## Ekip
 ~/.claude/agents/ altında 45 agent var: 31 rol agent'ı (dispatcher dahil), 1 dil yönlendiricisi (language-router) ve 13 dil/platform uzmanı. Tam liste ve ne zaman kullanılacakları için README.md'ye bak. `orchestrator` yalnızca L işlerde plan çıkarır; S ve M işleri ana oturum planlar.
 
-## Standart akış (işin büyüklüğüne göre)
+## Ekip modu
+Her mesajda bir `EKİP MODU: <mod>` satırı gelir (hook). Mod, kullanılabilecek en büyük akıştır. İş küçükse daha küçük akışı seç.
+- `kapali` (`/ekip-git`): alt agent yok. Ana oturum her şeyi kendisi yapar. Hook Agent çağrılarını engeller.
+- `kucuk`: en çok 1 uzman agent. Dispatcher, orchestrator ve inceleme zinciri yok. Testi ana oturum çalıştırır.
+- `orta` (varsayılan): S ve M akışı. L iş gelirse M akışıyla yap ve tek satırla `/ekip-baslat buyuk` öner.
+- `buyuk`: S, M ve L akışlarının hepsi.
+Komutlar: `/ekip-baslat [kucuk|orta|buyuk]`, `/ekip-git`, `/ekip` (modu gösterir). Projeyi ekibe tanıtmak için: `/proje-tanit`.
+
+## Standart akış (işin büyüklüğüne göre, mod izin verdiği kadar)
 Her alt agent sıfırdan başlar ve token harcar; küçük işe tam akış kurma.
 - **S** (1-2 dosya, net istek): ana oturum doğrudan yapar, testi çalıştırır, çıktıyı gösterir.
 - **M** (tek özellik): ilgili uzman (önce test) → code-reviewer.
-- **L** (çok dosya, auth, veri silme, yayın) tam akış:
+- **L** (çok dosya, auth, veri silme, yayın; yalnızca `buyuk` modda) tam akış:
   1. orchestrator → plan; advisor → eleştiri
   2. requirements-analyst → kabul kriterleri (gerekirse)
   3. test-engineer → önce testler

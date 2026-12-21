@@ -12,3 +12,15 @@ Source of truth for the Claude Code agent team that lives in `~/.claude`.
 The `ekip-haritasi` plugin lives in its own folder: `C:\Users\USER\claude-modlari\ekip-haritasi`.
 
 Plan: see `C:\Users\USER\Claude Code\Fikir 21.12\ekip-iyilestirmeleri.md`.
+
+## Team modes (step 2)
+
+- `hooks/ekip-modu.js` keeps the mode in `~/.claude/state/ekip-modu` (default `orta`).
+- `/ekip-baslat [kucuk|orta|buyuk]`, `/ekip-git` (mode `kapali`), `/ekip` (show mode). The old `/ekip-baslat` is now `/proje-tanit`.
+- Tests: `node --test hooks/`
+- `kur.ps1` copies the hook but never edits `settings.json`. Register it once by hand:
+
+```json
+"UserPromptSubmit": [{ "hooks": [{ "type": "command", "command": "\"C:\\Program Files\\nodejs\\node.exe\" \"C:\\Users\\USER\\.claude\\hooks\\ekip-modu.js\" prompt", "timeout": 10 }] }],
+"PreToolUse": [{ "matcher": "Agent|Task", "hooks": [{ "type": "command", "command": "\"C:\\Program Files\\nodejs\\node.exe\" \"C:\\Users\\USER\\.claude\\hooks\\ekip-modu.js\" guard", "timeout": 10 }] }]
+```

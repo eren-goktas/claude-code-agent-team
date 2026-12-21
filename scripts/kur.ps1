@@ -11,14 +11,16 @@ $backup = Join-Path $target "backups\ekip-$stamp"
 $map = @(
   @{ From = 'agents';    To = 'agents' },
   @{ From = 'commands';  To = 'commands' },
-  @{ From = 'templates'; To = 'templates' }
+  @{ From = 'templates'; To = 'templates' },
+  @{ From = 'hooks';     To = 'hooks'; Filter = 'ekip-*.js'; Exclude = '*.test.js' }
 )
 
 foreach ($m in $map) {
   $src = Join-Path $repo $m.From
   $dst = Join-Path $target $m.To
   New-Item -ItemType Directory -Force $dst | Out-Null
-  Get-ChildItem $src -Filter *.md | ForEach-Object {
+  $filter = if ($m.Filter) { $m.Filter } else { '*.md' }
+  Get-ChildItem $src -Filter $filter | Where-Object { -not $m.Exclude -or $_.Name -notlike $m.Exclude } | ForEach-Object {
     $out = Join-Path $dst $_.Name
     if (Test-Path $out) {
       $bdir = Join-Path $backup $m.To

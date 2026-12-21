@@ -1,8 +1,10 @@
 ---
-description: Projeyi ekibe tanıtır ve proje CLAUDE.md dosyasını oluşturur
+description: Ekibi açar ve modu seçer (kucuk, orta, buyuk). Mod verilmezse orta
+argument-hint: [kucuk|orta|buyuk]
 ---
+Mod argümanı: $ARGUMENTS
 
-Bu projeyi ekibe tanıt:
-1. Klasör yapısını, README'yi ve dokümanları tara; teknoloji yığınını, build/test/çalıştırma komutlarını tespit et.
-2. ~/.claude/templates/PROJECT_CLAUDE.md şablonunu kullanarak proje kökünde CLAUDE.md oluştur. Zaten varsa üzerine yazma; eksikleri öner.
-3. Bulduklarını kısaca özetle ve "ilk 3 önerilen görev" listesini ver.
+Ekip modu hook tarafından zaten kaydedildi. Bu mesajdaki `EKİP MODU:` satırı geçerli modu gösterir.
+- Argüman `kucuk`, `orta`, `buyuk` ya da boş değilse modu değiştirme. Geçerli seçenekleri tek satırla söyle.
+- Aksi halde tek satırla onayla: "Ekip açık: <mod> — <bu modda nasıl çalışılacağı>".
+Başka bir şey yapma, agent başlatma.
