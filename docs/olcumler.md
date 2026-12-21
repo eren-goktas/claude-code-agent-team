@@ -139,3 +139,28 @@ the whole ~74.5k prefix: ~151k effective tokens (cache write weighted 2x), 46% o
 
 5-hour window was already at 8% on the first call (earlier sessions); it reached 17% after about
 10 calls, ~2% per call on Opus at ~70k context. Weekly: 12% to 14%.
+
+## Step 4: skills moved to departments (2026-12-21)
+
+64 marketing and video skills moved from `~/.claude/skills` to `~/.claude/skills-depo` (95 global
+skills left; backup in `~/.claude/backups/skills-20261221`). `scripts/departman.ps1` copies them into a
+project's `.claude/skills` per department (`skill-departments.json`: `pazarlama`, `video`).
+
+Idle context in a fresh session after the move: 69,799 tokens (before: 70,349).
+
+| Category | Before | After |
+|---|---|---|
+| System tools | 19,931 | 20,045 |
+| MCP tools | 12,575 | 12,575 |
+| System prompt | 10,853 | 10,772 |
+| Messages | 10,710 | 10,114 |
+| Skills | 9,940 | 9,953 |
+| MCP server instructions | 3,071 | 3,071 |
+
+- The Skills category did not shrink (+13) although the skill list is shorter. The new session's
+  transcript shows kept skills (e.g. `pw-coverage`) and no moved ones (e.g. `seo-audit`), so the move
+  took effect.
+- Hypothesis, not verified: the harness fills a fixed skills budget (~10k) and shortens descriptions to
+  fit, so fewer skills means longer descriptions, not fewer tokens. Test: cut the global set much
+  further (e.g. ~30 skills) and re-measure; if Skills stays ~9.9k the category is dominated by
+  something else (slash commands, plugin skills).
