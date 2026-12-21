@@ -3,6 +3,7 @@
 const test = require('node:test');
 const assert = require('node:assert');
 const fs = require('fs');
+const os = require('os');
 const path = require('path');
 
 const ROOT = path.join(__dirname, '..');
@@ -78,4 +79,16 @@ test('every command has a description in frontmatter', () => {
     if (!fm || !fm.description) problems.push(`${f}: no description`);
   }
   assert.deepStrictEqual(problems, [], problems.join('\n'));
+});
+
+// Drift guard for the live team map (separate project). Skipped when the map folder is absent.
+test('every repo agent is listed in the team map (ekip-dallari.ts)', (t) => {
+  const mapFile = process.env.EKIP_HARITASI_DALLARI ||
+    path.join(os.homedir(), 'claude-modlari', 'ekip-haritasi', 'hooks', 'ekip-dallari.ts');
+  if (!fs.existsSync(mapFile)) return t.skip('team map folder not found');
+  const mapped = new Set([...fs.readFileSync(mapFile, 'utf8').matchAll(/'([a-z0-9-]+)'/g)].map(m => m[1]));
+  const root = path.join(__dirname, '..', 'agents');
+  const missing = fs.readdirSync(root).filter(f => f.endsWith('.md')).map(f => f.slice(0, -3))
+    .filter(a => !mapped.has(a));
+  assert.deepStrictEqual(missing, []);
 });
