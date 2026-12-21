@@ -25,7 +25,7 @@ speaker). Code, commit messages, pull requests and this documentation are in Eng
 
 | Path | What it holds |
 |---|---|
-| `agents/` | 47 agent definitions, each with a `model:` tier (haiku, sonnet, opus) |
+| `agents/` | 46 agent definitions, each with a `model:` tier (haiku, sonnet, opus) |
 | `commands/` | slash commands (`/yap`, `/ekip-baslat`, `/ekip-bitir`, `/prompt`, `/proje-tanit`, ...) |
 | `departments.json` | agent departments (`core`, `backend`, `frontend`, `devops`, `dokuman`, `strateji`, ...) |
 | `skill-departments.json` | skill departments (`pazarlama`, `video`, `ek-skiller`) |
