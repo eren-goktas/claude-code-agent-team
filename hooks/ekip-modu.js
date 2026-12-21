@@ -7,19 +7,21 @@
 //   node ekip-modu.js guard    PreToolUse (Agent|Task): blocks subagents when the mode is "kapali".
 //   node ekip-modu.js get      Prints the current mode.
 //
-// The mode lives in ~/.claude/state/ekip-modu. A missing or invalid file means "orta".
+// The mode lives in ~/.claude/state/ekip-modu. A missing or invalid file means "otomatik".
 // Any error is swallowed: a broken hook must never block the user's prompt.
 
 const fs = require('fs');
 const path = require('path');
 const os = require('os');
 
-const MODES = ['kucuk', 'orta', 'buyuk', 'kapali'];
-const DEFAULT_MODE = 'orta';
+const MODES = ['otomatik', 'kucuk', 'orta', 'buyuk', 'kapali'];
+const SWITCHABLE = ['otomatik', 'kucuk', 'orta', 'buyuk'];
+const DEFAULT_MODE = 'otomatik';
 const STATE_FILE = process.env.EKIP_MODU_FILE ||
   path.join(os.homedir(), '.claude', 'state', 'ekip-modu');
 
 const RULES = {
+  otomatik: 'tembel ekip; işi önce ana oturum yapar, ilk satırda "Mod · MCP · Bütçe" duyurur; agent yalnızca kanıtla (test 2 kez kırık, 3+ dosya, hassas alan) ve ilgili departmandan 1 kişi; L iş için sor.',
   kucuk: 'en çok 1 uzman agent (sonnet/haiku); dispatcher, orchestrator ve inceleme zinciri yok; testi ana oturum çalıştırır.',
   orta: 'ilgili uzman, ardından code-reviewer; dispatcher yalnızca /yap ile.',
   buyuk: 'tam akış: orchestrator → advisor → test-engineer → uzman → code-reviewer + security-auditor → docs-writer.',
@@ -49,7 +51,7 @@ function modeFromPrompt(prompt) {
   const arg = m[1]
     .replace(/ü/g, 'u').replace(/ç/g, 'c').replace(/ı/g, 'i').replace(/ö/g, 'o');
   if (!arg) return DEFAULT_MODE;
-  return ['kucuk', 'orta', 'buyuk'].includes(arg) ? arg : null;
+  return SWITCHABLE.includes(arg) ? arg : null;
 }
 
 function readStdin() {
@@ -80,7 +82,7 @@ function runPrompt() {
 function runGuard() {
   readStdin();
   if (readMode() !== 'kapali') return;
-  process.stderr.write('Ekip kapalı (/ekip-bitir). Alt agent başlatma; işi ana oturumda yap. Açmak için: /ekip-baslat [kucuk|orta|buyuk]\n');
+  process.stderr.write('Ekip kapalı (/ekip-bitir). Alt agent başlatma; işi ana oturumda yap. Açmak için: /ekip-baslat [otomatik|kucuk|orta|buyuk]\n');
   process.exit(2);
 }
 

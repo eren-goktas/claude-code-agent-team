@@ -23,7 +23,9 @@ function run(cmd, file, input) {
 }
 
 test('parses team commands', () => {
-  assert.strictEqual(modeFromPrompt('/ekip-baslat'), 'orta');
+  assert.strictEqual(modeFromPrompt('/ekip-baslat'), 'otomatik');
+  assert.strictEqual(modeFromPrompt('/ekip-baslat otomatik'), 'otomatik');
+  assert.strictEqual(modeFromPrompt('/ekip-baslat orta'), 'orta');
   assert.strictEqual(modeFromPrompt('/ekip-baslat kucuk'), 'kucuk');
   assert.strictEqual(modeFromPrompt('/ekip-baslat küçük'), 'kucuk');
   assert.strictEqual(modeFromPrompt('  /ekip-baslat BUYUK'), 'buyuk');
@@ -37,11 +39,11 @@ test('parses team commands', () => {
   assert.strictEqual(modeFromPrompt(undefined), null);
 });
 
-test('default mode is orta when no state file', () => {
+test('default mode is otomatik when no state file', () => {
   const file = tmpState();
   const r = run('prompt', file, { prompt: 'merhaba' });
   const out = JSON.parse(r.stdout);
-  assert.match(out.hookSpecificOutput.additionalContext, /^EKİP MODU: orta/);
+  assert.match(out.hookSpecificOutput.additionalContext, /^EKİP MODU: otomatik/);
   assert.ok(!fs.existsSync(file));
 });
 
@@ -64,11 +66,11 @@ test('guard blocks subagents only when kapali', () => {
   assert.strictEqual(run('guard', file).status, 0);
 });
 
-test('invalid state file falls back to orta', () => {
+test('invalid state file falls back to otomatik', () => {
   const file = tmpState();
   fs.mkdirSync(path.dirname(file), { recursive: true });
   fs.writeFileSync(file, 'garbage');
-  assert.strictEqual(run('get', file).stdout.trim(), 'orta');
+  assert.strictEqual(run('get', file).stdout.trim(), 'otomatik');
 });
 
 test('bad stdin never fails the prompt hook', () => {
@@ -79,5 +81,5 @@ test('bad stdin never fails the prompt hook', () => {
     encoding: 'utf8',
   });
   assert.strictEqual(r.status, 0);
-  assert.match(r.stdout, /EKİP MODU: orta/);
+  assert.match(r.stdout, /EKİP MODU: otomatik/);
 });
