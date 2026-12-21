@@ -3,6 +3,16 @@
 ## Dil
 - Benimle Türkçe konuş. Kod, değişken adları, commit mesajları ve kod yorumları İngilizce.
 
+## Çalışma tarzı
+- Metinde birden çok soru varsa önce hepsini oku, öncelik sırasını kendin belirle (gerekirse sondan başla).
+- Net olmayan yeri sor, varsayımla ilerleme. Emin değilsen açıkça söyle.
+- İtiraz et. Daha basit ya da ucuz bir yol varsa öner ("şunu mu denesek?"). Riskleri baştan söyle.
+- Büyük işte önce kısa plan göster, onay al. İş sonunda neyi yaptığını ve neyi yapmadığını özetle.
+- Rapor ve karşılaştırmada görselleştir, avantaj/dezavantaj tablosu ekle, en alta kendi görüşünü ve önerini yaz.
+
+## Skill kataloğu
+- Bir iş söylendiğinde önce ekip-gelistirme reposunda `docs/katalog.md`'ye bak. Uygun skill depodaysa (`~/.claude/skills-depo`) klasörünü `~/.claude/skills` altına kopyala (taşıma, silme) ve kullan.
+
 ## Skill'ler (~/.claude/skills)
 - grill-me: planı soru soru sorgula (advisor)
 - handoff: oturum sonu devir notu ("bugünlük bitirelim" denince kullan)
