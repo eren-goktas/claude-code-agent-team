@@ -1,0 +1,224 @@
+﻿# Katalog
+
+Otomatik uretilir: `scripts/katalog.ps1`. Elle duzenleme.
+
+## Kullanim kurali
+- Kullanici bir is soylediginde ana oturum once buraya bakar.
+- Uygun skill `depo` ise `~/.claude/skills-depo/<ad>` klasoru `~/.claude/skills/<ad>` altina KOPYALANIR (tasinmaz, silinmez), sonra kullanilir.
+- Uzman agent yalnizca kanit kapisi gerektirirse cagrilir.
+
+## Skill'ler
+| Ad | Durum | Departman | Ne ise yarar |
+|---|---|---|---|
+| agent-reach | aktif | ek-skiller | 只读读取各平台内容：搜索、读帖、看评论、取字幕、查行情和职位。 Use when 用户提到或贴出链接：小红书/xiaohongshu、B站/bilibili、Twitter/X、Reddit、 YouTube（字幕、转录）、GitHub、V2EX、雪球/股票行情、Linke... |
+| brainstorming | aktif | - | You MUST use this before any creative work - creating features, building components, adding functionality, modifying behavior, or plannin... |
+| caveman | aktif | - | Terse caveman voice: answer first, fluff gone, every technical fact kept. Use for /caveman, "caveman mode", "talk like caveman", "be brie... |
+| code-review | aktif | - | Review the changes since a fixed point (commit, branch, tag, or merge-base) along two axes: Standards (does the code follow this repo's d... |
+| code-to-prd | aktif | - | Use when asked to write a PRD or product spec from an existing codebase (reverse-engineer requirements, document pages, fields, routes an... |
+| diagnosing-bugs | aktif | ek-skiller | Diagnosis loop for hard bugs and performance regressions. Use when the user says "diagnose"/"debug this", or reports something broken/thr... |
+| dispatching-parallel-agents | aktif | ek-skiller | Use when facing 2+ independent tasks that can be worked on without shared state or sequential dependencies |
+| executing-plans | aktif | - | Use when executing an implementation plan in the current session as the implementer yourself — your human partner chose inline execution,... |
+| find-skills | aktif | - | Helps users discover and install agent skills. Use when the user asks to find or install a skill, or asks whether one exists for a task. ... |
+| finishing-a-development-branch | aktif | - | Use when implementation is complete, all tests pass, and you need to decide how to integrate the work |
+| frontend-design | aktif | - | Guidance for distinctive, intentional visual design when building new UI or reshaping an existing one. Helps with aesthetic direction, ty... |
+| git-guardrails-claude-code | aktif | - | Set up Claude Code hooks to block dangerous git commands (push, reset --hard, clean, branch -D, etc.) before they execute. Use when user ... |
+| grilling | aktif | ek-skiller | Grill the user relentlessly about a plan, decision, or idea. Use when the user wants to stress-test their thinking, or uses any 'grill' t... |
+| grill-me | aktif | - | Interview the user relentlessly about a plan or design until reaching shared understanding, resolving each branch of the decision tree. U... |
+| handoff | aktif | - | Compact the current conversation into a handoff document for another agent to pick up, referencing existing artifacts (PRDs, plans, ADRs,... |
+| improve-codebase-architecture | aktif | ek-skiller | Scan a codebase for deepening opportunities, present them as a visual HTML report, then grill through whichever one you pick. |
+| karpathy-guidelines | aktif | - | Behavioral guidelines to reduce common LLM coding mistakes. Use when writing, reviewing, or refactoring code to avoid overcomplication, m... |
+| ponytail | aktif | ek-skiller | Lazy senior dev mode: the smallest change that fully solves the task, and a reply a busy human understands in one read. Use on any coding... |
+| ponytail-review | aktif | ek-skiller | Quality review of a change: is the logic right, is it safe, does it hold under real load, is risky code tested, is it fast enough, and is... |
+| prompt-master | aktif | - | Generates optimized prompts for AI tools. Activates only when the user explicitly asks to write, fix, improve, or adapt a prompt for a sp... |
+| pw | aktif | - | Use for any Playwright or end-to-end browser testing work: writing tests, fixing flaky ones, migrating from Cypress or Selenium, CI setup... |
+| pw-coverage | aktif | - | Find what is not tested: map untested pages and flows and coverage gaps. Use whenever the user asks what needs tests, about missing tests... |
+| pw-fix | aktif | - | Diagnose and fix a failing or flaky Playwright test. Use whenever a test fails, passes only sometimes, breaks intermittently or needs fix... |
+| pw-generate | aktif | - | Use when asked to write Playwright or e2e tests for a page, component or feature ('write tests', 'add tests for', 'e2e test'). |
+| pw-init | aktif | - | Use when setting up Playwright in a project ('set up playwright', 'add e2e tests', 'configure playwright', 'init playwright'). |
+| pw-review | aktif | - | Use when reviewing Playwright tests for quality ('review tests', 'audit tests', 'playwright best practices check'). |
+| receiving-code-review | aktif | - | Use when receiving code review feedback, before implementing suggestions, especially if feedback seems unclear or technically questionabl... |
+| requesting-code-review | aktif | - | Use when completing tasks, implementing major features, or before merging to verify work meets requirements |
+| research | aktif | - | Investigate a question against high-trust primary sources and capture the findings as a Markdown file in the repo. Use when the user want... |
+| skill-creator | aktif | - | Create new skills, modify and improve existing skills, and measure skill performance. Use when users want to create a skill from scratch,... |
+| subagent-driven-development | aktif | ek-skiller | Use when executing implementation plans with independent tasks in the current session |
+| systematic-debugging | aktif | - | Use when encountering any bug, test failure, or unexpected behavior, before proposing fixes |
+| tdd | aktif | - | Test-driven development. Use when the user wants to build features or fix bugs test-first, mentions "red-green-refactor", or wants integr... |
+| test-driven-development | aktif | - | Use when implementing any feature or bugfix, before writing implementation code |
+| using-git-worktrees | aktif | - | Use when starting feature work that needs isolation from current workspace or before executing implementation plans - ensures an isolated... |
+| using-superpowers | aktif | - | Use when starting any conversation - establishes how to find and use skills, requiring skill invocation before ANY response including cla... |
+| verification-before-completion | aktif | - | Use when about to claim work is complete, fixed, or passing, before committing or creating PRs - requires running verification commands a... |
+| wayfinder | aktif | ek-skiller | Plan a huge chunk of work (more than one agent session can hold) as a shared map of decision tickets on your issue tracker, and resolve t... |
+| writing-plans | aktif | - | Use when you have a spec or requirements for a multi-step task, before touching code |
+| writing-skills | aktif | ek-skiller | Use when creating new skills, editing existing skills, or verifying skills work before deployment |
+| zero-hallucination-coder | aktif | - | Use before high-stakes or multi-file coding (auth, databases, migrations), or when asked to plan carefully and avoid invented APIs. Runs ... |
+| ab-testing | depo | pazarlama | When the user wants to plan, run, or read A/B tests, or asks a judgement call on one: is the result real, can we stop, which version won,... |
+| ad-creative | depo | pazarlama | When the user wants to write or judge ad creative, or asks which ad, hook, or angle to run or kill: headlines, primary text, and variatio... |
+| ads | depo | pazarlama | When the user wants to plan, run, or fix paid ads on Google, Meta, and LinkedIn, or asks a judgement call on them: are ads worth it, whic... |
+| agent-wrapped | depo | video | Make a personal Wrapped video from local agent history, memories or supplied notes. Use for “make my Wrapped”, Claude Wrapped, Claude Cod... |
+| ai-seo | depo | pazarlama | When the user wants to get cited and recommended in AI answers (ChatGPT, Perplexity, AI Overviews), or asks why AI cites a competitor, wh... |
+| analytics | depo | pazarlama | When the user wants to set up or audit analytics, or asks whether a metric or number is calculated right, what to track, or how to name e... |
+| archify | depo | ek-skiller | Use when visualizing requirements, Mermaid or code as architecture, workflow, sequence, data-flow, lifecycle/state, ERD, class, tree, tim... |
+| archify-pr | depo | ek-skiller | Explain git branch changes, diffs, GitHub pull requests and GitLab merge requests with architecture, workflow, sequence, ERD or lifecycle... |
+| ask-matt | depo | ek-skiller | Ask which skill or flow fits your situation. A router over the skills in this repo. |
+| aso | depo | pazarlama | When the user wants to audit or optimize an App Store or Google Play listing, or asks which title, keywords, or screenshots to pick or wh... |
+| attribution | depo | pazarlama | When the user wants to work out which marketing drives revenue, or asks whether a channel is really working, which numbers to trust, or h... |
+| banner-design | depo | pazarlama | Design banners for social media, ads, website heroes, creative assets, and print. Multiple art direction options with optional generated ... |
+| brand | depo | pazarlama | Brand voice, visual identity, messaging frameworks, asset management, brand consistency. Activate for branded content, tone of voice, mar... |
+| churn-prevention | depo | pazarlama | When the user wants to reduce churn, or asks why customers cancel, whether to offer a discount or pause: cancellation flows, exit surveys... |
+| claude-handoff | depo | ek-skiller | Hand the current conversation off to a fresh background agent that picks up the work immediately. |
+| codebase-design | depo | ek-skiller | Shared vocabulary for designing deep modules. Use when the user wants to design or improve a module's interface, find deepening opportuni... |
+| cold-email | depo | pazarlama | When the user wants to write or run B2B cold outbound, or asks whether an opener, reason to reach out, or email works or why nobody repli... |
+| co-marketing | depo | pazarlama | When the user wants co-marketing partners or joint campaigns, or asks whether a partner fits, a size mismatch matters, or how to split wo... |
+| community-marketing | depo | pazarlama | When the user wants to build or grow an online community, or asks whether a community is worth it, where to host it, or why members stay ... |
+| competitor-profiling | depo | pazarlama | When the user wants to research competitors into dated profiles, or asks what a rival charges, claims, or is doing, or whether a conclusi... |
+| competitors | depo | pazarlama | When the user wants to create or audit comparison and alternative pages ('X vs Y', 'X alternative', 'best X alternatives'), or asks what ... |
+| content-strategy | depo | pazarlama | When the user wants to plan content, or asks which topic or piece to prioritize, what to write about, or why posts bring no customers: to... |
+| conversion-tracking | depo | pazarlama | When the user wants to set up, audit, or fix conversion tracking to Google Ads, Meta, GA4, LinkedIn, and TikTok, or asks why conversions ... |
+| copy-editing | depo | pazarlama | When the user wants to edit, tighten, proofread, or refresh existing copy, or asks whether to keep, cut, or change a line in it, without ... |
+| copywriting | depo | pazarlama | When the user wants to write or rewrite page copy (homepage, landing, pricing, feature), or asks which headline, promise, or message to l... |
+| cro | depo | pazarlama | When the user wants more conversions from a page or form, or asks why a page isn't converting, what to change first, or whether to add or... |
+| customer-research | depo | pazarlama | When the user wants to run or synthesize customer research, or asks what customer quotes, reviews, or feedback really mean, what is safe ... |
+| design | depo | ek-skiller | Comprehensive design skill: brand identity, design tokens, UI styling, logo generation (55 styles, Gemini, Atlas Cloud, MuAPI, or MartLLM... |
+| design-system | depo | ek-skiller | Token architecture, component specifications, and slide generation. Three-layer tokens (primitive→semantic→component), CSS variables, spa... |
+| diagnosing-superpowers | depo | ek-skiller | Use when a superpowers session went wrong and your human partner wants to know why — repeated work, ignored plans, stumbles, poor results... |
+| directory-submissions | depo | pazarlama | When the user wants to list a product in startup, SaaS, AI, MCP, and review directories, or asks which directories are worth it or whethe... |
+| domain-modeling | depo | ek-skiller | Build and sharpen a project's domain model. Use when discussing codebase terminology, writing or editing a GLOSSARY.md, or recording or e... |
+| ea | depo | ek-skiller | Your executive assistant: hand it anything, it remembers what it learns, and you never manage its context. |
+| emails | depo | pazarlama | When the user wants to create or improve automated email sequences, or asks what to send, when, or whether an email or flow is working: w... |
+| events | depo | pazarlama | When the user wants to plan, run, sponsor, or speak at events, or asks whether an event or booth is worth the money: webinars, conference... |
+| figma | depo | video | Bring Figma into a HyperFrames video - rendered assets, brand tokens, components, storyboard frames as reconstructed motion (frames read ... |
+| free-tools | depo | pazarlama | When the user wants to plan or build a free tool as marketing, or asks whether a tool idea is worth building or which one to pick: calcul... |
+| graphify | depo | ek-skiller | Use for any question about a codebase, its architecture, file relationships, or project content — especially when graphify-out/ exists, w... |
+| grill-with-docs | depo | ek-skiller | A relentless interview to sharpen a plan or design, which also creates docs (ADR's and glossary) as we go. |
+| humanizer | depo | ek-skiller | Rewrite AI-sounding text so it reads like the writer without changing what it says. Use when editing or reviewing prose for AI tells: not... |
+| hyperframes | depo | video | Read first to make, edit, animate or render any video with HyperFrames (HTML rendered to video), including launch films, explainers, musi... |
+| hyperframes-cli | depo | video | HyperFrames CLI - scaffold, check frames, edit timelines, preview, render, share and project history; read JSON and recover from failures. |
+| hyperframes-registry | depo | video | About 450 ready-made HyperFrames blocks and components installed as editable source - transitions, overlays, titles, kinetic type, captio... |
+| image | depo | ek-skiller | When the user wants to create, generate, edit, or optimize marketing images, or asks which approach to take (generate, design, or photogr... |
+| impeccable | depo | ek-skiller | Use when the user wants to design, redesign, shape, critique, audit, polish, simplify, harden, animate, or otherwise improve a frontend i... |
+| implement | depo | ek-skiller | Implement a piece of work based on a spec or set of tickets. |
+| implement-spec | depo | ek-skiller | Implement the result of /to-spec and /to-tickets in code. |
+| influencer-marketing | depo | pazarlama | When the user wants creator, influencer, or ambassador partnerships, or asks which creators fit, what to pay, which rights to buy, or whe... |
+| last30days | depo | ek-skiller | Research the last 30 days; doctor diagnoses broken sources. |
+| launch | depo | pazarlama | When the user wants to plan a product or feature launch, or asks whether it's ready, when to announce, or how to get noticed: Product Hun... |
+| lead-magnets | depo | pazarlama | When the user wants to plan or improve a lead magnet, or asks what to give away for emails or how much to ask in return (gating, form fie... |
+| link-building | depo | pazarlama | When the user wants backlinks and mentions that lift rankings and AI citations, or asks how to get sites to link, whether a link tactic i... |
+| loop-me | depo | ek-skiller | Grill me about specs for the workflows I want to build, within this workspace. |
+| marketing-council | depo | pazarlama | When the user wants several expert takes on a marketing decision, or asks what a famous marketer would say about it: a simulated board (S... |
+| marketing-ideas | depo | pazarlama | When the user wants marketing ideas or growth tactics for a software product, or asks what to try to get attention or the next customers ... |
+| marketing-loops | depo | pazarlama | When the user wants a recurring marketing job an AI agent runs on a cadence or trigger, or asks what a weekly or daily automated check sh... |
+| marketing-plan | depo | pazarlama | When the user wants a full marketing or go-to-market plan for a client, an advised company, or their own product, or asks how to sequence... |
+| marketing-psychology | depo | pazarlama | When the user wants to apply psychology to marketing, or asks why buyers behave or value things as they do, or whether a persuasion tacti... |
+| media-use | depo | video | Get or make any media for a HyperFrames video - music, sound effects, images, icons, logos, voiceover, avatar and generated video, transc... |
+| megacave | depo | ek-skiller | Caveman in Classical Chinese: 文言文 register, far fewer characters, technical terms verbatim. Invoke only with /megacave or /caveman wenyan... |
+| migrate-to-shoehorn | depo | ek-skiller | Migrate test files from `as` type assertions to @total-typescript/shoehorn. Use when user mentions shoehorn, wants to replace `as` in tes... |
+| obsidian-markdown | depo | ek-skiller | Create and edit Obsidian Flavored Markdown with wikilinks, embeds, callouts, properties, and other Obsidian-specific syntax. Use when wor... |
+| offers | depo | pazarlama | When the user wants to design or improve the offer itself, or asks why it isn't selling or how to add urgency honestly: value stacking, b... |
+| onboarding | depo | pazarlama | When the user wants better onboarding and activation, or asks why new users don't stick or what the first session should do: first-run ex... |
+| paywalls | depo | pazarlama | When the user wants to create or improve in-app paywalls and upgrade moments, or asks when or how hard to ask free users to pay (after th... |
+| perfect-docs | depo | ek-skiller | The target state for a library's documentation site: quick starts, Learn, Guides and Reference, one home per fact, concepts taught in lea... |
+| planning-with-files | depo | ek-skiller | Persistent file-based planning for multi-step AI-agent work. Keeps task_plan.md, findings.md, and progress.md on disk; lifecycle hooks in... |
+| ponytail-audit | depo | ek-skiller | Quality audit of a whole repo: bugs, security holes, what breaks under real load, risky code without tests, slow paths, and what to delet... |
+| ponytail-debt | depo | ek-skiller | List every `shortcut:` comment (and older `ponytail:` ones) as a debt ledger. One-shot report, changes nothing. Use for "ponytail debt", ... |
+| ponytail-gain | depo | ek-skiller | Show ponytail's measured savings (code, cost, speed) from the benchmark. One-shot display. Use for /ponytail-gain, "what does ponytail sa... |
+| ponytail-help | depo | ek-skiller | Quick reference for ponytail levels, skills and commands. One-shot display. Use for /ponytail-help, "ponytail help", "how do I use ponyta... |
+| ponytail-task-to-pr | depo | ek-skiller | Turns a task into a GitHub PR, then reviews and fixes it until nothing is left: worktree, branch, code, tests, PR, and up to 10 review ro... |
+| popups | depo | pazarlama | When the user wants to create or improve popups, modals, slide-ins, sticky bars, and banners, or asks whether one will help or annoy and ... |
+| ppt-master | depo | ek-skiller | AI-driven presentation workflow for generating editable PPTX decks and slides, reconstructing page visuals, creating reusable Brand/Style... |
+| pr | depo | ek-skiller | Use when writing a PR body. |
+| pricing | depo | pazarlama | When the user wants to set pricing and packaging, or asks what to charge, whether to raise prices, or how to move existing customers: tie... |
+| product-marketing | depo | pazarlama | When the user wants to create or update the product marketing context doc (.agents/product-marketing.md), or asks what belongs in it or w... |
+| programmatic-seo | depo | pazarlama | When the user wants SEO pages at scale from templates and data, or asks whether a page set will rank or look thin: location, integration,... |
+| prospecting | depo | pazarlama | When the user wants to find and qualify prospects for outbound, or asks who to target first, which signal to prioritize, or where to spot... |
+| prototype | depo | ek-skiller | Build a throwaway prototype to answer a design question. Use when the user wants to sanity-check whether a state model or logic feels rig... |
+| public-relations | depo | pazarlama | When the user wants press and media coverage, or asks what to say to a reporter, whether a story is newsworthy, or how to handle a crisis... |
+| referrals | depo | pazarlama | When the user wants referral and affiliate programs or word of mouth, or asks what to reward, how much to pay, or which loop to start wit... |
+| remotion-to-hyperframes | depo | video | Bring existing video code or footage into HyperFrames and verify it frame by frame against the original - Remotion first, also Motion Can... |
+| retro | depo | ek-skiller | Conduct a retrospective on a coding session. |
+| reverse-any-video | depo | video | Rebuild any video file as an editable HyperFrames project - motion graphics, talking heads, live action or AI-generated footage - checked... |
+| reverse-engineer-anything | depo | ek-skiller | Reverse engineer native, managed, Electron/JavaScript, packaged, firmware, and browser targets with REA, and build agent environments (Ag... |
+| reverse-engineer-marketing | depo | pazarlama | When the user wants to know how another company grew and what to copy, or asks what a competitor did and when: a dated log of their moves... |
+| revops | depo | pazarlama | When the user wants to design revenue operations, or asks when a lead is ready for sales or why sales and marketing disagree on lead qual... |
+| sales-enablement | depo | pazarlama | When the user wants sales collateral, or asks what to give a champion or rep, or how to answer an objection or make the case: decks, one-... |
+| scaffold-exercises | depo | ek-skiller | Create exercise directory structures with sections, problems, solutions, and explainers that pass linting. Use when user wants to scaffol... |
+| schema | depo | pazarlama | When the user wants to add, fix, or validate schema markup (JSON-LD), or asks which type fits a page or whether some markup is allowed: p... |
+| seo-audit | depo | pazarlama | When the user wants to audit or diagnose SEO, or asks why traffic dropped, a page won't rank, or whether a setup like canonicals, hreflan... |
+| setup-matt-pocock-skills | depo | ek-skiller | Configure this repo for the engineering skills: set up its issue tracker, triage label vocabulary, and domain doc layout. Run once before... |
+| setup-ts-deep-modules | depo | ek-skiller | Wire dependency-cruiser into a TypeScript repo so each package is a deep module, with implementation hidden in subfolders and reachable o... |
+| signup | depo | pazarlama | When the user wants better signup, registration, and trial start flows, or asks which fields or steps to cut or whether to require a card... |
+| site-architecture | depo | pazarlama | When the user wants to plan or restructure a website, or asks which pages they need or where something belongs: hierarchy, navigation, UR... |
+| slides | depo | ek-skiller | Create strategic HTML presentations with Chart.js, design tokens, responsive layouts, copywriting formulas, and contextual slide strategies. |
+| slideshow | depo | video | Build a HyperFrames slideshow to present live - slides, fragment reveals, branching hotspots and presenter mode with speaker notes, serve... |
+| sms | depo | pazarlama | When the user wants SMS, MMS, or WhatsApp marketing, or asks whether texting is worth it or a message is allowed: abandoned cart, win-bac... |
+| social | depo | pazarlama | When the user wants organic social content for LinkedIn, X, Instagram, TikTok, or Facebook, or asks what to post, which format to favor, ... |
+| software-factory | depo | ek-skiller | Shared language for designing a software factory: the tasks it runs and the services it plugs into. |
+| style-sampling | depo | video | Make a new episode in a proven video style - Collage Explainer, Finance Explainer, Animated Science Explainer, 3D Brand Explainer, 3D Tru... |
+| teach | depo | ek-skiller | Teach the user a new skill or concept, within this workspace. |
+| to-questionnaire | depo | ek-skiller | Turn a decision you can't fully answer into a questionnaire for someone else to fill in. |
+| to-spec | depo | ek-skiller | Turn the current conversation into a spec and publish it to the project issue tracker: no interview, just synthesis of what you've alread... |
+| to-tickets | depo | ek-skiller | Break a plan, spec, or the current conversation into a set of tracer-bullet tickets, each declaring its blocking edges, published to the ... |
+| triage | depo | ek-skiller | Move issues and external PRs through a state machine of triage roles, categorise, verify, grill if needed, and write agent-ready briefs. |
+| ui-styling | depo | ek-skiller | Create beautiful, accessible user interfaces with shadcn/ui components (built on Radix UI + Tailwind), Tailwind CSS utility-first styling... |
+| ui-ux-pro-max | depo | ek-skiller | UI/UX design intelligence for web, mobile, and desktop. This skill should be used when designing, building, reviewing, or fixing interfac... |
+| ultracave | depo | ek-skiller | Caveman at maximum compression: fragments, one word when one word is enough, each fact once. Invoke only with /ultracave or /caveman ultr... |
+| unslop | depo | ek-skiller | Cut AI tells from any writing. |
+| video | depo | video | When the user wants to create video with AI tools or code, or asks which approach to use (screen recording, AI avatar, generated, or temp... |
+| wait-what | depo | ek-skiller | Stop. That last message did not land: re-pitch it. |
+| wizard | depo | ek-skiller | Generate an interactive bash wizard that walks a human through steps only they can perform. Use when provisioning infrastructure, setting... |
+| writing-beats | depo | ek-skiller | Writing, exploit; assemble raw material into a journey of beats, grounding each term before a beat leans on it. |
+| writing-for-agents | depo | ek-skiller | Writing documents for agents. Use when creating or editing skills, or modifying AGENTS.md or CLAUDE.md. |
+| writing-fragments | depo | ek-skiller | Writing, explore: mine raw fragments, no structure yet. |
+| writing-shape | depo | ek-skiller | Writing, exploit: shape raw material into an article, paragraph by paragraph. |
+
+## Agent departmanlari
+| Agent | Departman |
+|---|---|
+| code-reviewer | core |
+| security-auditor | core |
+| test-engineer | core |
+| debugger | core |
+| git-expert | core |
+| backend-dev | backend |
+| python-dev | backend |
+| csharp-dev | backend |
+| java-dev | backend |
+| go-dev | backend |
+| rust-dev | backend |
+| cpp-dev | backend |
+| php-dev | backend |
+| typescript-dev | backend |
+| sql-dev | backend |
+| db-architect | backend |
+| api-designer | backend |
+| performance-engineer | backend |
+| algorithm-optimizer | backend |
+| refactorer | backend |
+| hdl-dev | backend |
+| frontend-dev | frontend |
+| typescript-dev | frontend |
+| ux-designer | frontend |
+| swift-dev | frontend |
+| android-dev | frontend |
+| flutter-dev | frontend |
+| data-analyst | veri-ai |
+| excel-reporter | veri-ai |
+| ml-engineer | veri-ai |
+| python-dev | veri-ai |
+| sql-dev | veri-ai |
+| devops | devops |
+| shell-dev | devops |
+| docs-writer | dokuman |
+| portfolio-writer | dokuman |
+| codebase-onboarder | dokuman |
+| requirements-analyst | dokuman |
+| advisor | strateji |
+| orchestrator | strateji |
+| project-manager | strateji |
+| idea-scout | strateji |
+| researcher | strateji |
+| academic-tutor | ogrenme |
+| career-coach | ogrenme |
+| agent-builder | meta |
+| dispatcher | meta |
+| language-router | meta |
+| social-media | sosyal-medya |
