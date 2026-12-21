@@ -23,9 +23,7 @@ against the files before changing anything.
 
 ## Deferred (not done on purpose)
 
-- **Mode is one global file** (`~/.claude/state/ekip-modu`). `/ekip-bitir` in one session blocks agents in
-  all concurrent sessions. A per-project or per-session key is a larger change; needs the hook input
-  (`session_id`, `cwd`) checked first.
+- ~~**Mode is one global file**~~ Done in `docs/v1-v2-karsilastirma.md`: the mode is now kept per project.
 - **Announce line mixes size and mode** (`Mod: <kucuk|orta|buyuk>` in `global/CLAUDE.md` versus hook modes
   `otomatik`/`kapali`). Renaming it touches the hook text and tests; low value.
 - **`guard` fails open** on any hook error. Kept: a broken hook must never block the user. Documented in
