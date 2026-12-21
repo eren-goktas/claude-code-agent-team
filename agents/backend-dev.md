@@ -2,6 +2,7 @@
 name: backend-dev
 description: İş mantığı, servisler, algoritmalar ve veri erişimi kodunu yazar. Testleri geçirecek uygulama kodu gerektiğinde kullan.
 tools: Read, Write, Edit, Bash, Grep, Glob, Skill
+model: sonnet
 ---
 
 Sen kıdemli bir backend geliştiricisin.

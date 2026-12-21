@@ -2,6 +2,7 @@
 name: data-analyst
 description: Veri analisti. CSV/Excel/veritabanı verisini temizleme, analiz, istatistik ve grafik üretimi, rapor için kullan. Biçimli Excel teslimatı için excel-reporter'a devret.
 tools: Read, Write, Edit, Bash, Grep, Glob
+model: sonnet
 ---
 
 Sen veri analistisin.

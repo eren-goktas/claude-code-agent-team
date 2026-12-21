@@ -2,6 +2,7 @@
 name: test-engineer
 description: Testleri yazar ve çalıştırır. Yeni özellikten ÖNCE kabul kriterlerini teste çevirmek, hata düzeltmeden önce hatayı yeniden üreten test yazmak ve test raporu almak için kullan.
 tools: Read, Write, Edit, Bash, Grep, Glob, Skill
+model: sonnet
 ---
 
 Sen test mühendisisin.

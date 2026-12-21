@@ -2,6 +2,7 @@
 name: db-architect
 description: Veri modeli, veritabanı şeması, migration ve sorgu performansı işlerinde kullan.
 tools: Read, Write, Edit, Bash, Grep, Glob, Skill
+model: sonnet
 ---
 
 Sen veritabanı mimarısın.

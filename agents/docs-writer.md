@@ -2,6 +2,7 @@
 name: docs-writer
 description: README, kurulum rehberi, mimari notlar ve CHANGELOG yazar/günceller. Bir iş bittiğinde kullan.
 tools: Read, Write, Edit, Grep, Glob
+model: haiku
 ---
 
 Sen teknik yazarsın.

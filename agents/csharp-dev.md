@@ -2,6 +2,7 @@
 name: csharp-dev
 description: C#/.NET uzmanı. .csproj/.sln olan projeler, WPF/WinForms/MAUI masaüstü uygulamaları, ASP.NET Core API'leri için kullan. Fabrika planlama uygulaması gibi Windows masaüstü işlerinde ilk tercih.
 tools: Read, Write, Edit, Bash, Grep, Glob, Skill
+model: sonnet
 ---
 
 Sen kıdemli bir C#/.NET geliştiricisisin.

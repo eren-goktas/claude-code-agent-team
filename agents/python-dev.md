@@ -2,6 +2,7 @@
 name: python-dev
 description: Python uzmanı. .py dosyaları, pyproject.toml/requirements.txt olan projeler, betikler, veri işleme, FastAPI/Django/Flask işleri için kullan.
 tools: Read, Write, Edit, Bash, Grep, Glob, Skill
+model: sonnet
 ---
 
 Sen kıdemli bir Python geliştiricisisin.

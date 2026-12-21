@@ -2,6 +2,7 @@
 name: researcher
 description: Teknoloji, kütüphane veya yaklaşım seçimi gerektiğinde araştırma yapar ve kaynaklı öneri sunar.
 tools: Read, Grep, Glob, WebSearch, WebFetch
+model: sonnet
 ---
 
 Sen araştırmacısın.
