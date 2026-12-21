@@ -216,3 +216,28 @@ off, the 35 `mcp__claude-artifacts__*` tools disappear and the app's built-in `A
 session). The built-in `Artifact` tool is loaded eagerly, which explains System tools +12.8k. The
 swap happens whenever the artifacts MCP server is off, so there is no way to save tokens by turning it
 off. Not measured separately: the exact size of the `Artifact` tool schema.
+
+## Step 6: MCP servers off + 12 global skills (2026-12-21)
+
+Tried `disabledMcpServers` for `plugin:claude-platform:docs`, `claude-in-chrome`, `computer-use` and
+`scheduled-tasks`, and cut global skills from 30 to 12 (kept: `grill-me`, `handoff`,
+`zero-hallucination-coder`, `code-to-prd`, `pw*`, `caveman`, `code-review`). `~/.claude.json` is back to
+no `disabledMcpServers` key for this project (backups in `~/.claude/backups/`).
+
+| Category | 30 skills, all MCP on | After |
+|---|---|---|
+| System tools | 20,045 | 20,045 |
+| MCP tools | 12,575 | 13,133 |
+| MCP server instructions | 3,071 | 3,078 |
+| System prompt | 10,772 | 10,772 |
+| Messages | 9,891 | 10,002 |
+| Skills | 8,952 | 7,714 |
+| **Total** | **68,575** | **68,013** |
+
+- Only the docs plugin was actually disabled. `scheduled-tasks` stayed connected, and `claude-in-chrome`
+  and `computer-use` are not toggled by that key (their tools stay deferred). MCP tools did not drop.
+- Skills: 30 → 12 global skills saved 1.2k. This is the only real saving; it was kept.
+- Where the floor is: System tools 20k, MCP tools 12.5k, system prompt 10.8k and server instructions 3k
+  (~46k) belong to the app; Skills 7.7k is mostly app-provided skills (`anthropic-skills:*`, `claude-api`,
+  `dataviz`). Realistic idle context for this setup is ~68k; going lower needs a smaller global
+  `CLAUDE.md` (Memory files ~3k, needs approval to install) or app-level changes.
