@@ -94,3 +94,31 @@ test('prompt hook still prints the mode line when the state file cannot be writt
   assert.match(ctx, /EKİP MODU: kapali/);
   assert.match(ctx, /UYARI/);
 });
+
+test('mode is per project: /ekip-bitir in one folder does not block another', () => {
+  const home = fs.mkdtempSync(path.join(os.tmpdir(), 'ekip-home-'));
+  const env = { ...process.env, HOME: home, USERPROFILE: home };
+  delete env.EKIP_MODU_FILE;
+  const hook = (cmd, input) => spawnSync(process.execPath, [SCRIPT, cmd], {
+    input: JSON.stringify(input), env, encoding: 'utf8',
+  });
+  const a = path.join(home, 'projA');
+  const b = path.join(home, 'projB');
+  hook('prompt', { prompt: '/ekip-bitir', cwd: a });
+  assert.strictEqual(hook('guard', { cwd: a }).status, 2);
+  assert.strictEqual(hook('guard', { cwd: b }).status, 0);
+  assert.match(JSON.parse(hook('prompt', { prompt: 'x', cwd: b }).stdout).hookSpecificOutput.additionalContext, /EKİP MODU: otomatik/);
+  assert.match(JSON.parse(hook('prompt', { prompt: 'x', cwd: a }).stdout).hookSpecificOutput.additionalContext, /EKİP MODU: kapali/);
+});
+
+test('a project without its own file falls back to the global mode file', () => {
+  const home = fs.mkdtempSync(path.join(os.tmpdir(), 'ekip-home-'));
+  const env = { ...process.env, HOME: home, USERPROFILE: home };
+  delete env.EKIP_MODU_FILE;
+  fs.mkdirSync(path.join(home, '.claude', 'state'), { recursive: true });
+  fs.writeFileSync(path.join(home, '.claude', 'state', 'ekip-modu'), 'orta\n');
+  const r = spawnSync(process.execPath, [SCRIPT, 'prompt'], {
+    input: JSON.stringify({ prompt: 'x', cwd: path.join(home, 'new-project') }), env, encoding: 'utf8',
+  });
+  assert.match(JSON.parse(r.stdout).hookSpecificOutput.additionalContext, /EKİP MODU: orta/);
+});

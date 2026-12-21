@@ -7,18 +7,28 @@
 //   node ekip-modu.js guard    PreToolUse (Agent|Task): blocks subagents when the mode is "kapali".
 //   node ekip-modu.js get      Prints the current mode.
 //
-// The mode lives in ~/.claude/state/ekip-modu. A missing or invalid file means "otomatik".
+// The mode is kept per project: ~/.claude/state/ekip-modu.d/<hash of cwd>. A project without its own
+// file falls back to the global ~/.claude/state/ekip-modu. A missing or invalid file means "otomatik".
+// So /ekip-bitir in one project does not stop agents in other sessions.
 // Any error is swallowed: a broken hook must never block the user's prompt.
 
 const fs = require('fs');
+const crypto = require('crypto');
 const path = require('path');
 const os = require('os');
 
 const MODES = ['otomatik', 'kucuk', 'orta', 'buyuk', 'kapali'];
 const SWITCHABLE = ['otomatik', 'kucuk', 'orta', 'buyuk'];
 const DEFAULT_MODE = 'otomatik';
-const STATE_FILE = process.env.EKIP_MODU_FILE ||
-  path.join(os.homedir(), '.claude', 'state', 'ekip-modu');
+const stateDir = () => path.join(os.homedir(), '.claude', 'state');
+
+// EKIP_MODU_FILE (tests) forces one file; otherwise one file per project, keyed by its folder.
+function stateFileFor(cwd) {
+  if (process.env.EKIP_MODU_FILE) return process.env.EKIP_MODU_FILE;
+  if (!cwd) return path.join(stateDir(), 'ekip-modu');
+  const id = crypto.createHash('sha1').update(path.resolve(cwd).toLowerCase()).digest('hex').slice(0, 12);
+  return path.join(stateDir(), 'ekip-modu.d', id);
+}
 
 const RULES = {
   otomatik: 'tembel ekip; işi önce ana oturum yapar, ilk satırda "Mod · MCP · Bütçe" duyurur; agent yalnızca kanıtla (test 2 kez kırık, 3+ dosya, hassas alan) ve ilgili departmandan 1 kişi; L iş için sor.',
@@ -28,18 +38,26 @@ const RULES = {
   kapali: 'alt agent başlatma; ana oturum işi tek başına yapar.',
 };
 
-function readMode() {
+function readModeFile(file) {
   try {
-    const m = fs.readFileSync(STATE_FILE, 'utf8').trim();
-    return MODES.includes(m) ? m : DEFAULT_MODE;
+    const m = fs.readFileSync(file, 'utf8').trim();
+    return MODES.includes(m) ? m : null;
   } catch {
-    return DEFAULT_MODE;
+    return null;
   }
 }
 
-function writeMode(mode) {
-  fs.mkdirSync(path.dirname(STATE_FILE), { recursive: true });
-  fs.writeFileSync(STATE_FILE, mode + '\n', 'utf8');
+function readMode(cwd) {
+  const own = readModeFile(stateFileFor(cwd));
+  if (own) return own;
+  if (process.env.EKIP_MODU_FILE) return DEFAULT_MODE;
+  return readModeFile(stateFileFor()) || DEFAULT_MODE;
+}
+
+function writeMode(mode, cwd) {
+  const file = stateFileFor(cwd);
+  fs.mkdirSync(path.dirname(file), { recursive: true });
+  fs.writeFileSync(file, mode + '\n', 'utf8');
 }
 
 // Returns the mode a prompt switches to, or null if the prompt is not a team command.
@@ -72,12 +90,12 @@ function runPrompt() {
   let warn = '';
   if (next) {
     try {
-      writeMode(next);
+      writeMode(next, input.cwd);
     } catch {
       warn = ' (UYARI: mod dosyası yazılamadı; sonraki mesajda eski mod geçerli olabilir)';
     }
   }
-  const mode = next || readMode();
+  const mode = next || readMode(input.cwd);
   process.stdout.write(JSON.stringify({
     hookSpecificOutput: {
       hookEventName: 'UserPromptSubmit',
@@ -87,8 +105,8 @@ function runPrompt() {
 }
 
 function runGuard() {
-  readStdin();
-  if (readMode() !== 'kapali') return;
+  const input = readStdin();
+  if (readMode(input.cwd) !== 'kapali') return;
   process.stderr.write('Ekip kapalı (/ekip-bitir). Alt agent başlatma; işi ana oturumda yap. Açmak için: /ekip-baslat [otomatik|kucuk|orta|buyuk]\n');
   process.exit(2);
 }
@@ -98,7 +116,7 @@ if (require.main === module) {
   try {
     if (cmd === 'prompt') runPrompt();
     else if (cmd === 'guard') runGuard();
-    else if (cmd === 'get') process.stdout.write(readMode() + '\n');
+    else if (cmd === 'get') process.stdout.write(readMode(process.cwd()) + '\n');
   } catch {
     // Never block the user on a hook failure.
   }
