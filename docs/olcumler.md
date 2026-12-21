@@ -207,3 +207,12 @@ Added `disabledMcpServers: ["claude-artifacts"]` to this project's entry in `~/.
   probably CLAUDE.md files that were counted elsewhere before; category boundaries moved, so the
   comparison is not exact.
 - Conclusion: disabling `claude-artifacts` this way does not save tokens. Revert it.
+
+### Step 5b: cause found
+
+Compared the `deferred_tools_delta` attachments in the two measurement transcripts: with the MCP server
+off, the 35 `mcp__claude-artifacts__*` tools disappear and the app's built-in `Artifact`,
+`ArtifactComments` and `ArtifactData` tools appear instead (none of them existed in the "before"
+session). The built-in `Artifact` tool is loaded eagerly, which explains System tools +12.8k. The
+swap happens whenever the artifacts MCP server is off, so there is no way to save tokens by turning it
+off. Not measured separately: the exact size of the `Artifact` tool schema.
