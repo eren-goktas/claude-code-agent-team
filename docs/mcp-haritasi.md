@@ -17,5 +17,15 @@ turns it on with `set_session_connector_enabled`, uses it on the next turn and t
 | Files and shared docs | Google Drive, Google Docs, Google Sheets, Google Slides |
 | Living docs written with Claude | Claude Docs |
 
-Not toggled this way: `rea` (defined in `~/.claude` config, edit by hand with approval),
-`claude-artifacts`, `scheduled-tasks` and plugin servers.
+Not toggled this way: `claude-artifacts`, `scheduled-tasks` and plugin servers.
+
+## rea (reverse engineering)
+
+Removed from the user config on 2026-12-21 (it added ~7k tokens to every session). Add it only to a
+project that needs it, from that project's folder:
+
+```
+claude mcp add rea -s project -- "C:\Program Files\nodejs\node.exe" "C:\Users\USER\.npm-global\node_modules\rea-agents\scripts\rea.mjs" mcp
+```
+
+This writes the project's `.mcp.json`. Backup of the old user config: `~/.claude/backups/rea-20261221/`.
