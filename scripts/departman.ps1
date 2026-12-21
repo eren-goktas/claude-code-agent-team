@@ -40,6 +40,14 @@ foreach ($n in $names) {
 $agents = @($agents | Sort-Object -Unique)
 $skills = @($skills | Sort-Object -Unique)
 
+# Validate every name and source before copying anything (no partial copies, no path tricks).
+$stamp = Get-Date -Format 'yyyyMMdd-HHmmss-fff'
+foreach ($n in @($agents) + @($skills)) {
+  if ($n -notmatch '^[a-z0-9][a-z0-9-]*$') { throw "Invalid name in department files: $n" }
+}
+$missing = @($agents | Where-Object { -not (Test-Path (Join-Path $repo "agents\$_.md")) })
+if ($missing.Count -gt 0) { throw "Agent file(s) missing in repo: $($missing -join ', ')" }
+
 $dst = Join-Path $Proje '.claude\agents'
 if (-not $WhatIf) { New-Item -ItemType Directory -Force $dst | Out-Null }
 foreach ($a in $agents) {
@@ -47,7 +55,14 @@ foreach ($a in $agents) {
   $out = Join-Path $dst "$a.md"
   if ((Test-Path $out) -and -not $Force) { Write-Host "keep  $a (exists)"; continue }
   Write-Host "copy  $a"
-  if (-not $WhatIf) { Copy-Item $src $out -Force }
+  if (-not $WhatIf) {
+    if (Test-Path $out) {
+      $bak = Join-Path $Proje ".claude\agents-backup\$stamp"
+      New-Item -ItemType Directory -Force $bak | Out-Null
+      Move-Item $out $bak -Force
+    }
+    Copy-Item $src $out -Force
+  }
 }
 Write-Host "Target: $dst"
 
@@ -60,7 +75,14 @@ if ($skills.Count -gt 0) {
     if (-not (Test-Path $src -PathType Container)) { Write-Host "miss  $k (not in $depo)"; continue }
     if ((Test-Path $out) -and -not $Force) { Write-Host "keep  skill $k (exists)"; continue }
     Write-Host "copy  skill $k"
-    if (-not $WhatIf) { if (Test-Path $out) { Remove-Item $out -Recurse -Force }; Copy-Item $src $out -Recurse -Force }
+    if (-not $WhatIf) {
+      if (Test-Path $out) {
+        $bak = Join-Path $Proje ".claude\skills-backup\$stamp"
+        New-Item -ItemType Directory -Force $bak | Out-Null
+        Move-Item $out $bak -Force
+      }
+      Copy-Item $src $out -Recurse -Force
+    }
   }
   Write-Host "Skills target: $sdst"
 }

@@ -1,7 +1,7 @@
 ---
 name: go-dev
 description: Go uzmanı. go.mod olan projeler, CLI araçları, mikroservisler ve eşzamanlı (concurrent) programlar için kullan.
-tools: Read, Write, Edit, Bash, Grep, Glob
+tools: Read, Write, Edit, Bash, Grep, Glob, Skill
 model: sonnet
 ---
 

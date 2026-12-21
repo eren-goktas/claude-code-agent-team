@@ -1,7 +1,7 @@
 ---
 name: agent-builder
 description: Meta agent. Yeni bir agent oluşturmak veya mevcut bir agent'ı iyileştirmek gerektiğinde kullan. Ekibin kendini büyütmesini sağlar.
-tools: Read, Write, Edit, Grep, Glob, WebFetch
+tools: Read, Write, Edit, Grep, Glob
 model: sonnet
 ---
 

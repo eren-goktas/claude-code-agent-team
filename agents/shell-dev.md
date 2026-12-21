@@ -1,7 +1,7 @@
 ---
 name: shell-dev
 description: Komut satırı ve betik uzmanı: PowerShell, Bash, Windows batch. Otomasyon betikleri, dosya işlemleri, ortam kurulumu ve terminal sorunları için kullan.
-tools: Read, Write, Edit, Bash, Grep, Glob
+tools: Read, Write, Edit, Bash, Grep, Glob, Skill
 model: sonnet
 ---
 

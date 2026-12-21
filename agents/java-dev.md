@@ -1,7 +1,7 @@
 ---
 name: java-dev
 description: Java/Kotlin (JVM) uzmanı. pom.xml/build.gradle olan projeler, Spring Boot, JavaFX ve okul Java ödevleri (academic-tutor ile birlikte) için kullan.
-tools: Read, Write, Edit, Bash, Grep, Glob
+tools: Read, Write, Edit, Bash, Grep, Glob, Skill
 model: sonnet
 ---
 

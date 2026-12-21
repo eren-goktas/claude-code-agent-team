@@ -1,7 +1,7 @@
 ---
 name: php-dev
 description: PHP uzmanı. composer.json olan projeler, Laravel/Symfony, WordPress eklentileri için kullan.
-tools: Read, Write, Edit, Bash, Grep, Glob
+tools: Read, Write, Edit, Bash, Grep, Glob, Skill
 model: sonnet
 ---
 

@@ -1,7 +1,7 @@
 ---
 name: flutter-dev
 description: Flutter/Dart uzmanı. pubspec.yaml olan projeler, çapraz platform mobil/masaüstü/web uygulamaları için kullan.
-tools: Read, Write, Edit, Bash, Grep, Glob
+tools: Read, Write, Edit, Bash, Grep, Glob, Skill
 model: sonnet
 ---
 

@@ -8,7 +8,7 @@ $ErrorActionPreference = 'Stop'
 
 $repo   = Split-Path -Parent $PSScriptRoot
 $target = Join-Path $env:USERPROFILE '.claude'
-$stamp  = Get-Date -Format 'yyyyMMdd-HHmmss'
+$stamp  = Get-Date -Format 'yyyyMMdd-HHmmss-fff'
 $backup = Join-Path $target "backups\ekip-$stamp"
 
 $map = @(
