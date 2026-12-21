@@ -241,3 +241,25 @@ no `disabledMcpServers` key for this project (backups in `~/.claude/backups/`).
   (~46k) belong to the app; Skills 7.7k is mostly app-provided skills (`anthropic-skills:*`, `claude-api`,
   `dataviz`). Realistic idle context for this setup is ~68k; going lower needs a smaller global
   `CLAUDE.md` (Memory files ~3k, needs approval to install) or app-level changes.
+
+## Step 7: final state (2026-12-21)
+
+30 global skills restored (64 marketing/video skills in departments `pazarlama`/`video`, 64 others in
+`ek-skiller`). Global `CLAUDE.md` now holds session discipline rules; routing tables moved to
+`~/.claude/templates/uzman-yonlendirme.md` (installed with `scripts/kur.ps1 -SadeceCekirdek`; tests: 6/6).
+
+| Category | Step 3b baseline | Final |
+|---|---|---|
+| System tools | 20,045 | 20,045 |
+| MCP tools | 12,575 | 12,575 |
+| System prompt | 10,772 | 10,772 |
+| Messages | 9,891 | 10,036 |
+| Skills | 8,952 | 8,952 |
+| MCP server instructions | 3,071 | 3,356 |
+| **Total** | **68,575** | **68,775** |
+
+- Idle context over the day: 140,522 → 68,775 (−51%). Nothing since the MCP and skill work moves it
+  further: the CLAUDE.md change is within noise (+200).
+- Cost of measuring: the 5-hour plan meter went 8% → 35% during the measurement and experiment
+  sessions of this conversation. Idle measurement is not worth a new session each time; use `/context`.
+- Open: push and PR for `step2-team-modes`, empty `sosyal-medya` department.
