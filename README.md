@@ -1,4 +1,4 @@
-# ekip-gelistirme
+# Claude Code Agent Team
 
 Source of truth for a Claude Code agent team: agent definitions, slash commands, project templates, global
 team rules and the hook that switches team modes. The files here are installed into `~/.claude` with
@@ -71,4 +71,4 @@ Covers the mode hook (including per-project modes and write failures) and a cons
 ## Related
 
 The live team map, a Claude Code mod that shows what the team is doing next to the chat, is a separate
-project: [ekip-haritasi](https://github.com/eren-goktas/ekip-haritasi).
+project: [claude-code-team-map](https://github.com/eren-goktas/claude-code-team-map).

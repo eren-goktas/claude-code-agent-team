@@ -213,9 +213,9 @@ Two results did not pan out and are documented too: cutting global skills from 1
 
 1. Add `agents/<name>.md` with `name`, `description` (start with the trigger), `tools` and `model`.
 2. Add the agent to one or more departments in `departments.json`.
-3. Add it to the live team map (`hooks/ekip-dallari.ts` in the [ekip-haritasi](https://github.com/eren-goktas/ekip-haritasi) repo). `node --test hooks/` fails if an agent is missing from the map.
+3. Add it to the live team map (`hooks/ekip-dallari.ts` in the [claude-code-team-map](https://github.com/eren-goktas/claude-code-team-map) repo). `node --test hooks/` fails if an agent is missing from the map.
 4. Run `node --test hooks/`.
 
 ## Live map
 
-[ekip-haritasi](https://github.com/eren-goktas/ekip-haritasi) is a Claude Code mod that shows what the team is doing next to the chat: the tool in use, the running subagent, the dispatcher's choice and context fill. It only observes and shows no content.
+[claude-code-team-map](https://github.com/eren-goktas/claude-code-team-map) is a Claude Code mod that shows what the team is doing next to the chat: the tool in use, the running subagent, the dispatcher's choice and context fill. It only observes and shows no content.
