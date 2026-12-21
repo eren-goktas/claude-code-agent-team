@@ -184,3 +184,26 @@ planning, review and git-worktree skills, `skill-creator`, `find-skills`, `front
 - Total saving this session from skills work: −1.8k of 70.3k. Not worth more skill trimming; the next
   candidates are the app's own tools and MCP tools (32.6k together), mostly outside our control, and
   `~/.claude/commands` (slash commands listed with descriptions).
+
+## Step 5: `claude-artifacts` disabled per project (2026-12-21)
+
+Added `disabledMcpServers: ["claude-artifacts"]` to this project's entry in `~/.claude.json` by hand
+(backup: `~/.claude/backups/claude-json-20261221.json`). The server stays `disabled` in a new session.
+
+| Category | Before (30 skills) | After |
+|---|---|---|
+| System tools | 20,045 | 32,880 |
+| MCP tools | 12,575 | 6,596 |
+| MCP server instructions | 3,071 | not listed |
+| Memory files | not listed | 2,957 |
+| System prompt | 10,772 | 10,979 |
+| Messages | 9,891 | 9,614 |
+| Skills | 8,952 | 9,331 |
+| **Total** | **68,575** | **74,713** |
+
+- Total went UP by 6.1k even though MCP tools (−6.0k) and server instructions (−3.1k) shrank.
+- System tools grew by 12.8k. Hypothesis, not verified: with fewer MCP tools the app stops deferring the
+  other app tools (`ccd_*`, computer-use, chrome) and loads them in full. Memory files (2.9k) are
+  probably CLAUDE.md files that were counted elsewhere before; category boundaries moved, so the
+  comparison is not exact.
+- Conclusion: disabling `claude-artifacts` this way does not save tokens. Revert it.
